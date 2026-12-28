@@ -10,10 +10,11 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Ryan Nguyen (wache)" },
-      { name: "description", content: "Engineer at Mintlify. Work and projects, at whatever length you have time for." },
+      { name: "description", content: "Software engineer at Mintlify." },
     ],
     links: [
       { rel: "stylesheet", href: css },
+      { rel: "preload", href: "/fonts/GeneralSans-Variable.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       { rel: "icon", href: "/favicon.ico" },
     ],
   }),
@@ -35,7 +36,7 @@ function Root() {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
         <noscript>
-          <style>{".fold{grid-template-rows:1fr!important}.fold>div{visibility:visible!important}.length,.theme{display:none!important}"}</style>
+          <style>{".fold{grid-template-rows:1fr!important}.fold>div{visibility:visible!important}.theme{display:none!important}"}</style>
         </noscript>
       </head>
       <body>

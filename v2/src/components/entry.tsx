@@ -1,15 +1,12 @@
 import type { Entry } from "../content";
 import { Gallery } from "./gallery";
 
-/** 0 is the sentence, 1 adds the paragraph, 2 adds everything else */
-export type Level = 0 | 1 | 2;
-
-export function EntryRow({ entry, level, onToggle }: { entry: Entry; level: Level; onToggle: () => void }) {
-  const { id, name, when, line, more, how, stack, shots, github } = entry;
+export function EntryRow({ entry, open, onToggle }: { entry: Entry; open: boolean; onToggle: () => void }) {
+  const { id, name, when, line, more, stack, shots, site, github } = entry;
   return (
-    <li id={id} className="entry" data-level={level}>
+    <li id={id} className="entry" data-open={open}>
       <h3>
-        <button aria-expanded={level === 2} aria-controls={`${id}-full`} onClick={onToggle}>
+        <button aria-expanded={open} aria-controls={`${id}-full`} onClick={onToggle}>
           <span className="name">
             {name}
             {when && <small>{when}</small>}
@@ -17,20 +14,16 @@ export function EntryRow({ entry, level, onToggle }: { entry: Entry; level: Leve
           <span className="line">{line}</span>
         </button>
       </h3>
-      <div className="fold" data-open={level >= 1} inert={level < 1}>
+      <div className="fold" id={`${id}-full`} inert={!open}>
         <div>
           <p className="more">{more}</p>
-        </div>
-      </div>
-      <div className="fold" id={`${id}-full`} data-open={level === 2} inert={level < 2}>
-        <div>
-          <ul className="how">
-            {how.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
           <p className="stack">
             {stack}
+            {site && (
+              <a href={site} target="_blank" rel="noreferrer">
+                {new URL(site).hostname}
+              </a>
+            )}
             {github && (
               <a href={github} target="_blank" rel="noreferrer">
                 Source on GitHub
