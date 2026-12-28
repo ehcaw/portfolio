@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { EntryRow } from "../components/entry";
+import { LinkIcon } from "../components/link-icon";
 import { ThemeButton } from "../components/theme-button";
 import { type Entry, headline, intro, links, projects, work } from "../content";
 import headshot from "../images/headshot.jpg";
@@ -55,9 +56,6 @@ function Home() {
         <nav>
           <a href="#work">Work</a>
           <a href="#projects">Projects</a>
-          <a href="https://github.com/ehcaw" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
         </nav>
         <ThemeButton />
       </header>
@@ -81,8 +79,15 @@ function Home() {
 
       <footer>
         {links.map((l) => (
-          <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
-            {l.label}
+          <a
+            key={l.label}
+            href={l.href}
+            aria-label={l.label}
+            title={l.label}
+            target={l.href.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+          >
+            <LinkIcon name={l.label} />
           </a>
         ))}
       </footer>

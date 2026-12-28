@@ -104,9 +104,12 @@ section > h2 { margin-bottom: 8px; }
 .lightbox p { margin-right: auto; }
 .lightbox button { padding: 6px 0; text-decoration: underline 1px; text-underline-offset: 0.22em; }
 
-footer { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: 800px; margin: 64px auto 0; padding: 20px 0 32px; border-top: 1px solid var(--line); font-size: 15px; }
-footer a { color: var(--dim); text-decoration: none; }
-footer a:hover { color: var(--ink); text-decoration: underline 1px; text-underline-offset: 0.3em; }
+footer { display: flex; flex-wrap: wrap; gap: 4px; max-width: 800px; margin: 64px auto 0; padding: 12px 0 24px; border-top: 1px solid var(--line); }
+footer a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--dim); transition: color 0.15s, background 0.15s; }
+footer a:first-child { margin-left: -11px; }
+footer a:focus-visible { border-radius: 50%; }
+footer svg { width: 18px; }
+footer a:hover { color: var(--ink); background: var(--line); }
 @media (max-width: 864px) { footer { margin-inline: 32px; } }
 
 .missing { padding-top: 40svh; text-align: center; }
@@ -125,7 +128,7 @@ footer a:hover { color: var(--ink); text-decoration: underline 1px; text-underli
   .entry::after { inset: auto 12px -1px; }
   .entry h3 button { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 14px 32px 14px 0; }
   .fold { padding: 0; }
-  footer { margin: 52px 20px 0; padding: 20px 0 28px; }
+  footer { margin: 52px 20px 0; padding: 12px 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition: none !important; }

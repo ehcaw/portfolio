@@ -32,10 +32,10 @@ export interface Entry {
 }
 
 export const links = [
-  { label: "Email", text: "ryannguyenc@gmail.com", href: "mailto:ryannguyenc@gmail.com" },
-  { label: "GitHub", text: "ehcaw", href: "https://github.com/ehcaw" },
-  { label: "LinkedIn", text: "ryannguyenc", href: "https://linkedin.com/in/ryannguyenc" },
-  { label: "Twitter", text: "@wachie", href: "https://twitter.com/wachie" },
+  { label: "Email", href: "mailto:ryannguyenc@gmail.com" },
+  { label: "GitHub", href: "https://github.com/ehcaw" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/ryannguyenc" },
+  { label: "Twitter", href: "https://twitter.com/wachie" },
 ];
 
 export const headline = "I'm a software engineer at Mintlify.";
