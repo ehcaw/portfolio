@@ -35,7 +35,8 @@ function Home() {
   const toggle = (id: string) => {
     const opening = !open[id];
     setOpen({ ...open, [id]: opening });
-    history.replaceState(history.state, "", opening ? `#${id}` : location.pathname);
+    // The router wraps history.replaceState and scrolls on hash changes. Call the browser's own.
+    History.prototype.replaceState.call(history, history.state, "", opening ? `#${id}` : location.pathname);
   };
 
   const list = (items: Entry[]) => (

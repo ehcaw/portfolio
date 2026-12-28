@@ -28,7 +28,7 @@ button { all: unset; box-sizing: border-box; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 ::selection { background: var(--ink); color: var(--bg); }
 
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html { background: var(--bg); scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
 body {
   position: relative;
   margin: 0;
