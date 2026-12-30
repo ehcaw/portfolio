@@ -4,7 +4,7 @@ import css from "../styles.css?url";
 // Runs before first paint so a saved theme never flashes.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`;
 
-const site = "https://wache.dev";
+const site = "https://wache-portfolio.ryannguyenc.workers.dev";
 const title = "Ryan Nguyen (wache)";
 const description = "Software engineer at Mintlify.";
 const ogImage = `${site}/og.png`;
